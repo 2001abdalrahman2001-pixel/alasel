@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODE Wave | متجر الملابس العصري</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a; /* أسود ملكي */
+            --accent: #ff4757;  /* أحمر حيوي للموضة */
+            --bg: #f9f9f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--primary); }
+
+        /* الهيدر */
+        header {
+            background: white; padding: 15px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 24px; font-weight: bold; letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+
+        .cart-icon { position: relative; cursor: pointer; font-size: 20px; }
+        .cart-count { 
+            position: absolute; top: -10px; left: -10px; 
+            background: var(--accent); color: white; 
+            font-size: 12px; padding: 2px 6px; border-radius: 50%; 
+        }
+
+        /* معرض المنتجات */
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px; padding: 40px 8%;
+        }
+
+        .product-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            transition: 0.3s; position: relative; border: 1px solid #eee;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        .product-img { width: 100%; height: 300px; background: #ddd; object-fit: cover; }
+        
+        .product-info { padding: 20px; text-align: center; }
+        .product-info h3 { font-size: 18px; margin-bottom: 10px; }
+        .price { color: var(--accent); font-weight: bold; font-size: 20px; }
+
+        .add-to-cart {
+            width: 100%; padding: 12px; background: var(--primary);
+            color: white; border: none; cursor: pointer; font-weight: bold;
+            transition: 0.3s;
+        }
+        .add-to-cart:hover { background: var(--accent); }
+
+        /* التذييل */
+        footer { text-align: center; padding: 40px; background: white; border-top: 1px solid #eee; }
+        .dev-by { font-size: 14px; color: #888; margin-top: 10px; }
+        .dev-by b { color: #0062ff; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">MODE<span>WAVE</span></div>
+        <div class="cart-icon">
+            🛒 <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </header>
+
+    <section class="products-grid">
+        <!-- منتج 1 -->
+        <div class="product-card">
+            <img src="https://images.unsplash.com" class="product-img" alt="قميص">
+            <div class="product-info">
+                <h3>تيشيرت قطني عصري</h3>
+                <p class="price">25,000 د.ع</p>
+            </div>
+            <button class="add-to-cart" onclick="addToCart()">إضافة للسلة</button>
+        </div>
+
+        <!-- منتج 2 -->
+        <div class="product-card">
+            <img src="https://images.unsplash.com" class="product-img" alt="جاكيت">
+            <div class="product-info">
+                <h3>جاكيت كاجوال شتوي</h3>
+                <p class="price">45,000 د.ع</p>
+            </div>
+            <button class="add-to-cart" onclick="addToCart()">إضافة للسلة</button>
+        </div>
+
+        <!-- منتج 3 -->
+        <div class="product-card">
+            <img src="https://images.unsplash.com" class="product-img" alt="حذاء">
+            <div class="product-info">
+                <h3>حذاء رياضي الترا</h3>
+                <p class="price">60,000 د.ع</p>
+            </div>
+            <button class="add-to-cart" onclick="addToCart()">إضافة للسلة</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 جميع الحقوق محفوظة لمتجر MODE WAVE</p>
+        <p class="dev-by">تطوير وبرمجة: <b>الفرات الرقمي 🌊</b></p>
+    </footer>
+
+    <script>
+        let count = 0;
+        function addToCart() {
+            count++;
+            document.getElementById('cartCount').innerText = count;
+            alert('تمت إضافة المنتج إلى السلة بنجاح!');
+        }
+    </script>
+
+</body>
+</html>
